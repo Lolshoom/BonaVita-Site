@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BonaVita — Negócio Verde Sustentável</title>
+<meta name="description" content="BonaVita, empresa sustentável de produtos alimentícios com embalagens biodegradáveis e apoio a ONGs ambientais." />
+<style>
+  .logo-img {
+  height: 48px;       
+  width: auto;        
+  max-width: 200px;   
+  display: block;
+  border-radius: 0;   
+}
+:root {
+  --bg: #f0f5ee; 
+  --panel: #d4e7d4; 
+  --muted: #6b8e23; 
+  --text: #334d33; 
+  --brand: #4caf50;
+  --brand-strong: #357a38;
+  --ring: #4caf5055;
+  --maxw: 1100px;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.1);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  border-bottom: 1px solid #a3c293;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--brand-strong);
+  letter-spacing: 0.1em;
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 20%, #a5d6a7 0 40%, #4caf50 40% 100%);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #fff;
+  box-shadow: 0 4px 8px #357a3855;
+}
+.links {
+  display: flex;
+  gap: 24px;
+  font-weight: 600;
+}
+.links a {
+  opacity: 0.9;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+.links a:hover {
+  color: var(--brand);
+  opacity: 1;
+}
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--brand-strong);
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  padding: 72px 0 48px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--brand);
+  background: #d4e7d4cc;
+  font-size: 13px;
+  color: var(--brand-strong);
+  font-weight: 600;
+  user-select: none;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin: 18px 0 14px;
+  color: var(--brand-strong);
+  line-height: 1.1;
+}
+.lead {
+  color: #496d49;
+  font-size: clamp(16px, 2.5vw, 20px);
+  margin-bottom: 28px;
+  max-width: 460px;
+}
+.cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 14px 24px;
+  border-radius: 14px;
+  border: 1.5px solid var(--brand-strong);
+  cursor: pointer;
+  background: var(--panel);
+  color: var(--brand-strong);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+}
+.btn:hover {
+  background: var(--brand);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.mock {
+  border-radius: var(--radius);
+  border: 1.5px solid #a3c293;
+  overflow: hidden;
+  background: #e7f0e7;
+  box-shadow: var(--shadow);
+  max-width: 480px;
+}
+.mock .bar {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #c8e6c9;
+  border-bottom: 1.5px solid #a3c293;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4caf50;
+}
+.mock .dot:nth-child(2) {
+  background: #81c784;
+}
+.mock .dot:nth-child(3) {
+  background: #66bb6a;
+}
+.mock img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: saturate(120%) contrast(110%);
+}
+
+/* Sections */
+section {
+  padding: 64px 0;
+}
+h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 18px;
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+.sub {
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 17px;
+  max-width: 720px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  border: 1.5px solid #a3c293;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card h3 {
+  margin: 0;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.icon {
+  font-size: 30px;
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.panel {
+  background: var(--panel);
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1.5px solid #a3c293;
+  color: var(--text);
+}
+.panel h2,
+.panel h3 {
+  margin-top: 0;
+  color: var(--brand-strong);
+}
+.panel ul {
+  margin: 16px 0;
+  padding-left: 20px;
+}
+.panel ul li {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.panel ol {
+  margin: 16px 0;
+  padding-left: 20px;
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* ONGs section */
+.ngos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.ngo-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1.5px solid #a3c293;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.ngo-card:hover {
+  transform: translateY(-5px);
+}
+.ngo-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.ngo-content {
+  padding: 16px 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ngo-content h3 {
+  margin: 0;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.ngo-content p {
+  flex-grow: 1;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* Contact */
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 600px;
+}
+input, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #a3c293;
+  background: #e7f0e7;
+  color: var(--text);
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+textarea {
+  min-height: 140px;
+}
+button.btn-primary {
+  max-width: 160px;
+  justify-self: start;
+}
+
+/* Footer */
+footer {
+  padding: 32px 0;
+  border-top: 1.5px solid #a3c293;
+  color: #6b8e2366;
+  font-size: 14px;
+  text-align: center;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero .mock {
+    margin: 24px auto 0;
+    max-width: 320px;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .links {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Mobile menu */
+.mobile {
+  display: none;
+  background: var(--panel);
+  border-top: 1.5px solid #a3c293;
+}
+.mobile a {
+  display: block;
+  padding: 14px 20px;
+  border-bottom: 1px solid #a3c293;
+  font-weight: 600;
+  color: var(--brand-strong);
+}
+.mobile.show {
+  display: block;
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Início">
+  <img src="img/bv" alt="Logo da BonaVita" class="logo-img" />
+</a>
+    <nav class="links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#ongs">ONGs Parceiras</a>
+      <a href="#impactos">Impactos Ambientais</a>
+      <a href="#contato" class="btn">Contato</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile" id="mobileNav" aria-label="Menu móvel">
+    <a href="#sobre">Sobre</a>
+    <a href="#ongs">ONGs Parceiras</a>
+    <a href="#impactos">Impactos Ambientais</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<main id="top" class="hero">
+  <div>
+    <span class="badge">🌿 Projeto Negócio Verde</span>
+    <h1>BonaVita: sabor e sustentabilidade para um mundo melhor</h1>
+    <p class="lead">
+      Somos uma empresa de alimentos que une qualidade, responsabilidade ambiental e impacto social positivo. Usamos embalagens 100% biodegradáveis e destinamos parte da receita para ONGs que preservam o meio ambiente.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contato">Entre em contato</a>
+      <a class="btn" href="#ongs">Conheça nossas ONGs</a>
+    </div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <img alt="Produtos BonaVita em embalagens biodegradáveis" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" />
+  </div>
+</main>
+
+<!-- About -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="container about">
+    <div class="panel">
+      <h2 id="sobre-title">Sobre a BonaVita</h2>
+      <p>
+        A BonaVita nasceu para oferecer uma alternativa saudável e sustentável no mercado alimentício. Com embalagens biodegradáveis que se decompõem rapidamente, combatemos o impacto negativo do plástico no planeta. Além disso, destinamos 5% das vendas para ONGs ambientais, promovendo ações de preservação e limpeza.
+      </p>
+      <p>
+        Cada embalagem contém um QR Code que permite acompanhar em tempo real as doações e conhecer melhor as ONGs apoiadas, fortalecendo a transparência e o consumo consciente.
+      </p>
+      <ul>
+        <li>Produtos de alta qualidade e sabor natural</li>
+        <li>Embalagens 100% biodegradáveis</li>
+        <li>Doação contínua para ONGs ambientais parceiras</li>
+        <li>Transparência e interação via QR Codes</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Por que escolher a BonaVita?</h3>
+      <ol>
+        <li>Reduzir o impacto ambiental do plástico no planeta</li>
+        <li>Contribuir com organizações que limpam e preservam o meio ambiente</li>
+        <li>Oferecer alimentos naturais, livres de aditivos químicos prejudiciais</li>
+        <li>Promover um consumo mais consciente e responsável</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- NGOs Section -->
+<section id="ongs" aria-labelledby="ongs-title" class="container">
+  <h2 id="ongs-title">Nossas ONGs Parceiras</h2>
+  <p class="sub">A BonaVita destina 5% de suas vendas para apoiar ONGs que atuam diretamente na limpeza e preservação do meio ambiente.</p>
+  <div class="ngos">
+    <!-- Ocean Conservancy -->
+    <article class="ngo-card">
+      <img class="ngo-img" src="img/oc" alt="Logo Ocean Conservancy" />
+      <div class="ngo-content">
+        <h3>Ocean Conservancy</h3>
+        <p>
+          A Ocean Conservancy trabalha para proteger os oceanos contra a poluição por plástico, promovendo limpezas costeiras, educação ambiental e políticas públicas para a conservação marinha.
+        </p>
+      </div>
+    </article>
+
+    <!-- Greenpeace -->
+    <article class="ngo-card">
+      <img class="ngo-img" src="img/gp.jpg" alt="Logo Greenpeace" />
+      <div class="ngo-content">
+        <h3>Greenpeace</h3>
+        <p>
+          O Greenpeace atua globalmente para proteger ecossistemas naturais, com forte campanha contra a poluição plástica e desmatamento, defendendo práticas sustentáveis e pressionando governos e empresas.
+        </p>
+      </div>
+    </article>
+
+    <!-- The Nature Conservancy -->
+    <article class="ngo-card">
+      <img class="ngo-img" src="img/tncb" alt="Logo The Nature Conservancy" />
+      <div class="ngo-content">
+        <h3>The Nature Conservancy</h3>
+        <p>
+          Focada na preservação de terras e águas naturais, essa ONG promove projetos de restauração ambiental e proteção da biodiversidade, combatendo a degradação causada pelo plástico e outras ameaças.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Impact Section -->
+<section id="impactos" aria-labelledby="impactos-title" class="container">
+  <h2 id="impactos-title">Impactos das Embalagens e Alimentos Não Naturais</h2>
+  <p class="sub">
+    Entenda os desafios que o uso excessivo de embalagens plásticas e o consumo de alimentos industrializados causam ao meio ambiente e à saúde humana.
+  </p>
+  <div class="about">
+    <div class="panel">
+      <h3>Impactos das Embalagens Plásticas no Meio Ambiente</h3>
+      <p>
+        As embalagens plásticas convencionais levam centenas de anos para se decompor e são uma das maiores fontes de poluição ambiental. Elas contaminam solos, rios e oceanos, ameaçando a vida selvagem e o equilíbrio dos ecossistemas.
+      </p>
+      <p>
+        A cada ano, mais de 11 milhões de toneladas de plástico acabam nos oceanos, conforme dados da ONU, afetando a fauna marinha e acumulando microplásticos que entram na cadeia alimentar.
+      </p>
+      <p>
+        Por isso, o uso de embalagens biodegradáveis é essencial para minimizar esse impacto, permitindo que os materiais se decomponham naturalmente e retornem ao ciclo ambiental sem prejudicar a natureza.
+      </p>
+    </div>
+    <div class="panel">
+      <h3>Impactos dos Alimentos Não Naturais no Organismo</h3>
+      <p>
+        Alimentos ultraprocessados, ricos em aditivos químicos, conservantes e corantes artificiais, podem causar diversos problemas de saúde, como obesidade, diabetes, alergias e distúrbios metabólicos.
+      </p>
+      <p>
+        O consumo frequente desses alimentos está associado ao aumento de doenças crônicas e ao enfraquecimento do sistema imunológico. Produtos naturais, como os oferecidos pela BonaVita, ajudam a preservar a saúde e o bem-estar.
+      </p>
+      <p>
+        Apostar em alimentos naturais e embalagens sustentáveis é um passo importante para cuidar do planeta e da sua saúde.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contato" aria-labelledby="contato-title" class="container">
+  <h2 id="contato-title">Fale Conosco</h2>
+  <p class="sub">Tem dúvidas ou quer saber mais sobre a BonaVita? Entre em contato conosco!</p>
+  <form action="#" method="POST" aria-label="Formulário de contato BonaVita">
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+    
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+    
+    <label for="mensagem">Mensagem</label>
+    <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui" required></textarea>
+    
+    <button type="submit" class="btn btn-primary">Enviar</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid container">
+    <p>&copy; 2025 BonaVita - Todos os direitos reservados.</p>
+    <p>Projeto Negócio Verde • Sustentabilidade e Consciência Ambiental</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  menuBtn.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true' || false;
+    menuBtn.setAttribute('aria-expanded', !expanded);
+    mobileNav.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
